@@ -23,12 +23,20 @@ for (const file of pages) {
     await fs.access(target).catch(() => { throw new Error(`${file}: broken local reference ${raw}`); }); links++;
   }
 }
-for (const id of ["finance-operations", "smart-operations", "esg-platform", "erp-validation", "account-opening", "purchase-workflow", "folio", "aura", "objects", "forma"]) {
+const caseIds = ["finance-operations", "smart-operations", "esg-platform", "erp-validation", "account-opening", "purchase-workflow", "fitness-tracker", "folio", "aura", "objects", "forma"];
+for (const id of caseIds) {
   const file=`out/work/${id}/index.html`;
   await fs.access(file);
   const html=await fs.readFile(file,"utf8");
   assert.ok(!html.includes("過往專案")&&!html.includes("匿名摘要")&&!html.includes("專案性質"),`${file}: use concrete project content rather than generic case labels`);
 }
+const fitnessCase = await fs.readFile("out/work/fitness-tracker/index.html", "utf8");
+for (const feature of ["會員登入與個人紀錄", "重訓組數與歷史比較", "飲食紀錄與熱量目標", "50 項動作的影片與中文教學", "可操作的 3D 動作拆解"]) assert.ok(fitnessCase.includes(feature), `FORM case must describe ${feature}`);
+assert.ok(fitnessCase.includes('href="https://kevin-1215.github.io/fitness-tracker/" target="_blank" rel="noopener noreferrer"'), "FORM must link to the existing live website in a new tab");
+assert.ok(fitnessCase.includes(`${config.basePath}images/form-movement-guide.png`), "FORM case must include its actual movement-guide screenshot");
+assert.ok(!fitnessCase.includes("收藏案例"), "FORM must not offer saving until its ID is supported by the deployed API");
+const sitemap = await fs.readFile("out/sitemap.xml", "utf8");
+assert.ok(sitemap.includes(`${config.basePath}work/fitness-tracker/`), "FORM case must appear in the sitemap");
 const homepage = await fs.readFile("out/index.html", "utf8");
 for(const route of ["about", "services", "work", "contact"])await fs.access(`out/${route}/index.html`);
 for(const id of ["about", "services", "work", "contact"])assert.ok(!homepage.includes(`id="${id}"`),`Homepage must not embed the entire ${id} page`);
@@ -41,4 +49,4 @@ assert.ok(!/(?<!\d)09\d{2}[-\s]?\d{3}[-\s]?\d{3}(?!\d)/.test(homepage),"Referenc
 const bundle = (await Promise.all(files.filter(file => file.endsWith(".js")).map(file => fs.readFile(file, "utf8")))).join("");
 assert.ok(!bundle.includes("127.0.0.1:8787"), "Published bundle must not call a development API");
 if(config.apiUrl)assert.ok(bundle.includes(config.apiUrl),"Published bundle must use the configured cloud API");
-console.log(`PASS ${pages.length} pre-rendered pages, ${links} local references, unique IDs, 10 case routes, independent page navigation, concrete project descriptions and cloud API state.`);
+console.log(`PASS ${pages.length} pre-rendered pages, ${links} local references, unique IDs, ${caseIds.length} case routes, independent page navigation, concrete project descriptions and cloud API state.`);

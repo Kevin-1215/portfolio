@@ -6,6 +6,7 @@ import { ArrowUpRight, Menu, X } from "lucide-react";
 import { cases } from "@/lib/cases";
 import { FolioArtwork } from "./card-art";
 import WorkflowArtwork from "./workflow-art";
+import FitnessArtwork from "./fitness-art";
 
 export function Header({ inner = false, active = inner ? "work" : "home" }: { inner?: boolean; active?: string }) {
   const [open, setOpen] = useState(false);
@@ -23,6 +24,7 @@ export function Pottery({ shape = "vase", color = "chalk", className = "" }: { s
 }
 export const projectInfo = cases.map(project => ({ ...project, href: sitePath(`/work/${project.id}/`) }));
 export function ProjectVisual({ id }: { id: string }) {
+  if (id === "fitness-tracker") return <FitnessArtwork />;
   if (id === "finance-operations" || id === "smart-operations" || id === "esg-platform" || id === "purchase-workflow") return <WorkflowArtwork id={id} />;
   if (id === "folio") return <div className="project-art folio-project-art"><FolioArtwork /></div>;
   if (id === "aura") return <div className="project-art aura-art"><img src={sitePath("/images/architecture.jpg")} alt="自然光穿過落地窗的現代生活空間" width="1600" height="1088" loading="lazy" /><div className="aura-art-top"><span>AURA</span><span>SPACES FOR LIVING.</span></div><span className="aura-art-bottom">The art of<br /><i>feeling at home.</i></span><span className="art-index">RESIDENCE — 001</span></div>;

@@ -52,7 +52,7 @@ function WorkPage() {
   function select(value: string) { setGroup(value); const url = new URL(location.href); url.searchParams.set("group", value); history.replaceState(null, "", url); }
   return <><PageIntro label="PROJECTS" title="參考案例" description="依工作內容選擇案例，了解處理的作業、串接的系統、我負責的工作與交付成果。" />
     <div className="case-page-filters" aria-label="案例分類">{options.map(option => <button key={option.id} aria-pressed={group === option.id} onClick={() => select(option.id)}>{option.name}<span>{cases.filter(option.test).length}</span></button>)}</div>
-    <p className="case-page-context" role="status">{group === "projects" ? "財務流程、AI 營運、ESG 資料、ERP 檢核與證券開戶作業。" : group === "systems" ? "可操作的網站、會員、電商與名片工具，點入查看功能及展示入口。" : "Power Automate 的流程審查與建置規格內容。"}</p>
+    <p className="case-page-context" role="status">{group === "projects" ? "財務流程、AI 營運、ESG 資料、ERP 檢核與證券開戶作業。" : group === "systems" ? "健身管理、名片工具、品牌網站、會員與電商，點入查看具體功能及網站入口。" : "Power Automate 的流程審查與建置規格內容。"}</p>
     <div className="case-page-grid">{visible.map(project => <CaseCard key={project.id} project={project} />)}</div>
   </>;
 }
